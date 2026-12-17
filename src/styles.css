@@ -143,15 +143,31 @@ h1 {
 }
 h1 em { display: block; font-weight: 500; margin: .035em 0 0 .02em; letter-spacing: -.052em; }
 .position { font-size: clamp(1rem, 1.4vw, 1.38rem); letter-spacing: .005em; font-weight: 400; animation: enter .95s .26s ease-out both; }
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.3rem, 2.5vw, 2.5rem);
+  margin-top: clamp(24px, 2.5vw, 40px);
+  animation: enter .95s .34s ease-out both;
+}
+.profile {
+  display: inline-flex;
+  align-items: center;
+  gap: .36rem;
+  min-height: 44px;
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+.profile:hover, .profile:focus-visible { text-decoration: underline; }
 .explore {
   display: inline-flex;
   align-items: center;
   gap: .95rem;
-  margin-top: clamp(24px, 2.5vw, 40px);
   text-decoration: none;
   font-size: .96rem;
   font-weight: 600;
-  animation: enter .95s .34s ease-out both;
 }
 .explore span {
   width: 46px;
@@ -188,6 +204,8 @@ h1 em { display: block; font-weight: 500; margin: .035em 0 0 .02em; letter-spaci
 .roots { max-width: 745px; text-align: center; padding-top: clamp(90px, 10vw, 160px); }
 .roots .diamond, .closing .diamond { color: var(--bronze); margin-inline: auto; width: 32px; height: 32px; }
 .roots h2 { font-size: clamp(3rem, 4.9vw, 5rem); margin: .4em 0; }
+.roots p { text-align: left; text-wrap: pretty; }
+.roots .profile { margin-top: 1.25rem; color: var(--bronze); }
 
 /* The timeline */
 #year { background: #f3ebda; color: #102f45; border-block: 1px solid #ac855a5e; padding-block: clamp(85px, 9vw, 150px); }
@@ -226,6 +244,7 @@ dd { font-size: clamp(5rem, 8.6vw, 8.5rem); font-variant-numeric: lining-nums; c
 footer { background: var(--deep); color: #cbd6de; font-size: .9rem; }
 footer .inner { display: flex; justify-content: space-between; gap: 24px; padding-block: 38px; border-top: 1px solid #f2d8a04f; align-items: baseline; }
 footer div > a { white-space: nowrap; }
+.footer-links { display: flex; align-items: center; column-gap: 2rem; flex-wrap: wrap; }
 details { margin-top: .8em; max-width: 720px; }
 summary { width: fit-content; color: var(--gold); }
 details p { margin-top: .8em; }
@@ -278,7 +297,8 @@ details p { margin-top: .8em; }
   h1 { font-size: min(13.4vw, 5.35rem); line-height: 1; margin: .23em 0 .18em; }
   h1 em { display: inline; margin: 0; }
   .position { font-size: clamp(.83rem, 3.58vw, 1.09rem); }
-  .explore { margin-top: 20px; gap: .7em; font-size: .86rem; }
+  .actions { margin-top: 18px; justify-content: center; font-size: .86rem; }
+  .explore { gap: .7em; font-size: inherit; }
   .explore span { width: 37px; height: 37px; }
   .explore svg { width: 18px; }
   .inner { width: 83%; }

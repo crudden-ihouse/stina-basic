@@ -8,6 +8,7 @@ import '../styles.css';
 
 const tower = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/tower.svg`;
 const bio = 'https://ihouse.berkeley.edu/node/335';
+const linkedIn = 'https://www.linkedin.com/in/cristinarudden2021/';
 const visits = 'https://www.linkedin.com/posts/ashleypspinelli_earlier-this-week-the-global-engagement-office-activity-7186875262016327681-3dqQ';
 const moments = [
   {
@@ -66,10 +67,15 @@ const moments = [
             <p class="kicker"><span class="diamond"></span> A year at I-House <span>/</span> 2026</p>
             <h1 id="name">Cristina <em>Rudden</em></h1>
             <p class="position">Director of Event Services &amp; Technology</p>
-            <a class="explore" href="#story">
-              <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span>
-              Explore her year
-            </a>
+            <div class="actions">
+              <a class="explore" href="#story">
+                <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span>
+                Explore her year
+              </a>
+              <a class="profile" href={linkedIn} aria-label="Cristina Rudden on LinkedIn">
+                LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
           <Orbit />
         </div>
@@ -89,12 +95,15 @@ const moments = [
             <p>On the night of the Gala, guests found their seats. The crew had dinner, too.</p>
           </div>
         </div>
-        <div class="roots inner reveal">
+        <section class="roots inner reveal" id="before-berkeley" aria-labelledby="roots-title">
           <span class="diamond" aria-hidden="true"></span>
-          <h2>Before <em>Berkeley</em></h2>
-          <p>Cristina spent more than 14 years at the Jewish Community Center of San Francisco. She started out coordinating private events and went on to direct internal coordination. In January 2022, she crossed the Bay to join I-House as Catering and Events Manager.</p>
-          <p>Even on her days off, she’s the one bringing friends together.</p>
-        </div>
+          <h2 id="roots-title">Before <em>Berkeley</em></h2>
+          <p>After earning a psychology degree at Oberlin College, Cristina worked in San Francisco as an office manager. When a computer stopped working, she was the person her colleagues called.</p>
+          <p>At ArtsFest’s Spectra Ball, she ran the front of house for 2,000 guests. Across two floors, 50 visual artists shared the spotlight with 30 performance groups.</p>
+          <p>Events and technology came together at the Jewish Community Center of San Francisco. Cristina built the rental pages of its website and coordinated at least 150 rental events a year for groups of four to 450. Over 14 years, she rose from private events coordinator to director of internal coordination.</p>
+          <p>In January 2022, she crossed the Bay to join I-House as Catering and Events Manager. Even on her days off, she’s the one bringing friends together.</p>
+          <a class="profile" href={linkedIn}>Explore Cristina’s career on LinkedIn <span aria-hidden="true">↗</span></a>
+        </section>
       </section>
 
       <section id="year" aria-labelledby="year-title">
@@ -144,11 +153,14 @@ const moments = [
           <p>A personal tribute to Cristina Rudden at International House Berkeley.</p>
           <details>
             <summary>Story &amp; image credits</summary>
-            <p>Based on Cristina’s 2026 year in review and team reporting for 2025–26. Portrait and career details from <a href={bio}>International House Berkeley</a>. The two illustrations were created with AI, with the exterior based on <a href="https://ihouse.berkeley.edu/">Slava Blazer Photography’s view of I-House</a>.</p>
+            <p>Based on Cristina’s 2026 year in review and team reporting for 2025–26. Her education and earlier roles come from her LinkedIn profile. The portrait and current title come from <a href={bio}>International House Berkeley</a>. The two illustrations were created with AI, with the exterior based on <a href="https://ihouse.berkeley.edu/">Slava Blazer Photography’s view of I-House</a>.</p>
             <p>Event references include the <a href="https://ihouse.berkeley.edu/sites/default/files/gala_sponsorship_packet_2026.pdf">2026 Gala program information</a>, <a href={visits}>Ashley P. Spinelli’s LinkedIn post</a> and the <a href="https://www.unausaeastbay.org/global-citizen-awards">UN Association’s East Bay chapter</a>.</p>
           </details>
         </div>
-        <a href="#top">Back to top ↑</a>
+        <div class="footer-links">
+          <a class="profile" href={linkedIn}>Cristina on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </div>
     </footer>
     <script src="../motion.ts"></script>
