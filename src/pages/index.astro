@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import house from '../assets/berkeley-at-dusk.png';
+import place from '../assets/gala.png';
+import Orbit from '../components/Orbit.astro';
+import Stars from '../components/Stars.astro';
+import '../styles.css';
+
+const tower = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/tower.svg`;
+const bio = 'https://ihouse.berkeley.edu/node/335';
+const visits = 'https://www.linkedin.com/posts/ashleypspinelli_earlier-this-week-the-global-engagement-office-activity-7186875262016327681-3dqQ';
+const moments = [
+  {
+    id: 'summer', date: 'June & July', title: 'A summer under the dome',
+    text: 'For 60 days, summer camp had a home at I-House. Cristina lined up rooms, deliveries and arrivals across two busy months. By November, the organizers had signed up to come back in 2027.',
+  },
+  {
+    id: 'norway', date: 'September 25', title: 'Cookies in the Great Hall',
+    text: 'When a Norwegian parliamentary delegation moved from lunch to a reception, Cristina had the kitchen send the cookies ahead. Dessert was waiting in the Great Hall, right where the conversation would continue.',
+  },
+  {
+    id: 'un-day', date: 'October 18', title: 'A room for the world',
+    text: 'The United Nations Association’s East Bay chapter gathered at I-House for UN Day and its 21st Global Citizen Awards. Cristina reserved the space and brought the organizers and caterers together. Afterward, the organizers thanked her team by name.',
+  },
+  {
+    id: 'team', date: 'Autumn & winter', title: 'The work between events',
+    text: 'Across the House, Cristina helped residents find the right place to request repairs. She welcomed four students to the technology team and coached managers through the steps of hiring and supporting student employees.',
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#052139" />
+    <meta name="description" content="A year with Cristina Rudden at International House Berkeley, from the March Gala to the quiet work of hosting a global community." />
+    <link rel="icon" type="image/svg+xml" href={tower} />
+    <title>Cristina Rudden · A Year at I-House Berkeley · 2026</title>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the story</a>
+    <main>
+      <section class="cover" id="top" aria-labelledby="name">
+        <Image class="panorama" src={house} alt="An illustration of International House Berkeley glowing in the hills at dusk." format="webp" quality={90} widths={[900,1360,1859]} sizes="(max-width: 700px) 155vw, 100vw" loading="eager" fetchpriority="high" />
+        <div class="skyline"><Stars /></div>
+        <header>
+          <a class="mark" href="#top" aria-label="International House Berkeley, top of page">
+            <img src={tower} alt="" width="42" height="55" />
+            <span>International House<small>Berkeley</small></span>
+          </a>
+          <nav aria-label="Chapters">
+            <a href="#story">Her story</a>
+            <a href="#year">Milestones</a>
+            <a href="#impact">Impact</a>
+          </nav>
+          <button class="motion" hidden aria-label="Pause motion" title="Pause motion">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+              <path class="pause" d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2.3" />
+              <path class="play" d="M7 4l13 8-13 8z" fill="currentColor" />
+            </svg>
+          </button>
+        </header>
+        <div class="hero">
+          <div class="heading">
+            <p class="kicker"><span class="diamond"></span> A year at I-House <span>/</span> 2026</p>
+            <h1 id="name">Cristina <em>Rudden</em></h1>
+            <p class="position">Director of Event Services &amp; Technology</p>
+            <a class="explore" href="#story">
+              <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span>
+              Explore her year
+            </a>
+          </div>
+          <Orbit />
+        </div>
+      </section>
+
+      <section id="story" class="paper">
+        <div class="scene inner">
+          <div class="print reveal">
+            <Image src={place} alt="An illustrated Gala place setting with a gold-rimmed plate, California poppies and a glowing candle." format="webp" widths={[440,700,960]} sizes="(max-width: 700px) 77vw, 37vw" quality={86} />
+            <span aria-hidden="true"></span>
+          </div>
+          <div class="copy reveal">
+            <p class="kicker">March 7, 2026 <span>/</span> The I-House Gala</p>
+            <h2>A place at <br/><em>the table.</em></h2>
+            <p>Four days before the Gala, Cristina Rudden was checking the dinner count. She noticed a group missing from the list. Who was feeding the people working the event?</p>
+            <p>She asked each member of the hospitality crew what they’d like for dinner and made sure the kitchen had their orders.</p>
+            <p>On the night of the Gala, guests found their seats. The crew had dinner, too.</p>
+          </div>
+        </div>
+        <div class="roots inner reveal">
+          <span class="diamond" aria-hidden="true"></span>
+          <h2>Before <em>Berkeley</em></h2>
+          <p>Cristina spent more than 14 years at the Jewish Community Center of San Francisco. She started out coordinating private events and went on to direct internal coordination. In January 2022, she crossed the Bay to join I-House as Catering and Events Manager.</p>
+          <p>Even on her days off, she’s the one bringing friends together.</p>
+        </div>
+      </section>
+
+      <section id="year" aria-labelledby="year-title">
+        <div class="inner year-layout">
+          <div class="guide">
+            <p class="kicker"><span class="diamond"></span> Milestones</p>
+            <h2 id="year-title">Through <br/><em>the year.</em></h2>
+            <nav aria-label="Moments in 2026">
+              {moments.map(({ id, date }) => <a href={`#${id}`}>{date}</a>)}
+            </nav>
+          </div>
+          <div class="timeline">
+            {moments.map(({id, date, title, text}) => (
+              <article id={id} class="moment reveal">
+                <span class="diamond" aria-hidden="true"></span>
+                <p class="kicker">{date}</p>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                {id === 'norway' && <aside>Two years earlier, a Berkeley colleague <a href={visits}>credited Cristina on LinkedIn</a> for helping welcome Norway’s Crown Prince Haakon. Thirty students met him during that <a href="https://ies.berkeley.edu/news/crown-prince-haakon-norway-visits-uc-berkeley">campus visit</a>.</aside>}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="impact" aria-labelledby="impact-title">
+        <Stars />
+        <div class="inner">
+          <p class="kicker">Event Services <span>/</span> 2025–26</p>
+          <h2 id="impact-title">A house <em>full of life.</em></h2>
+          <dl class="numbers">
+            <div><dt>Event contracts</dt><dd data-count="186">186</dd></div>
+            <div><dt>Guest visits</dt><dd data-count="27046">27,046</dd></div>
+          </dl>
+          <p class="note">Team totals for the 2025–26 reporting year. Each visit counts, including return visits.</p>
+          <div class="closing reveal">
+            <span class="diamond" aria-hidden="true"></span>
+            <p>Among all those numbers, one detail stays with us. Cristina remembered to ask the people serving dinner what they wanted to eat.</p>
+            <p><em>Thank you, Cristina.</em></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="inner">
+        <div>
+          <p>A personal tribute to Cristina Rudden at International House Berkeley.</p>
+          <details>
+            <summary>Story &amp; image credits</summary>
+            <p>Based on Cristina’s 2026 year in review and team reporting for 2025–26. Portrait and career details from <a href={bio}>International House Berkeley</a>. The two illustrations were created with AI, with the exterior based on <a href="https://ihouse.berkeley.edu/">Slava Blazer Photography’s view of I-House</a>.</p>
+            <p>Event references include the <a href="https://ihouse.berkeley.edu/sites/default/files/gala_sponsorship_packet_2026.pdf">2026 Gala program information</a>, <a href={visits}>Ashley P. Spinelli’s LinkedIn post</a> and the <a href="https://www.unausaeastbay.org/global-citizen-awards">UN Association’s East Bay chapter</a>.</p>
+          </details>
+        </div>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <script src="../motion.ts"></script>
+  </body>
+</html>
