@@ -1,0 +1,27 @@
+---
+const windows = [
+  ...[906,924,956,974].flatMap(x=>[570,595,618].map(y=>[x,y])),
+  ...[1142,1160,1194,1211,1242,1260,1291,1308,1348,1365,1383].flatMap(x=>[553,577,598].map(y=>[x,y])),
+  ...[1131,1163,1197,1231,1267,1301,1336,1369].flatMap(x=>[651,679].map(y=>[x,y])),
+  ...[834,890,994,1018,1039,1061,1086,1193,1318,1436].map(x=>[x,762]),
+  [1082,518],[1082,546],[1082,571],[1082,594],[1071,475],[1092,475],
+];
+---
+<svg viewBox="0 0 1859 846" aria-hidden="true">
+  <defs>
+    <radialGradient id="lamplight"><stop stop-color="#fff9ad"/><stop offset=".31" stop-color="#ffc35e" stop-opacity=".74"/><stop offset="1" stop-color="#ff9f34" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g fill="url(#lamplight)">
+    {windows.map(([x,y],i)=>
+      <ellipse cx={x} cy={y} rx="15" ry="18" style={'animation-delay:'+((i*37)%17)*-.55+'s'}/>
+    )}
+  </g>
+  <path pathLength="1" d="M628 846Q820 806 952 817T1210 797" fill="none" stroke="#fff4ab" stroke-width="4"/>
+</svg>
+<style>
+  svg { position:absolute; width:100%; height:100%; inset:0; mix-blend-mode:screen; pointer-events:none; }
+  ellipse { animation: lamps 9.5s ease infinite; opacity:.36; }
+  @keyframes lamps { 0%,20%,96%,100% {opacity:.08;} 29%,67% {opacity:.95;} 75% {opacity:.6;} }
+  path { stroke-dasharray:.045 .955; filter:drop-shadow(0 0 5px #ffaf24); animation:glide 8s ease-in-out infinite; }
+  @keyframes glide { from { stroke-dashoffset:.06; opacity:0; } 24%,65% {opacity:.82;} to {stroke-dashoffset:-1;opacity:0;} }
+</style>

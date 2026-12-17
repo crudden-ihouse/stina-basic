@@ -1,0 +1,197 @@
+---
+import { Image } from 'astro:assets';
+import bay from '../assets/bay.png';
+import { connections } from '../connections';
+import Stars from './Stars.astro';
+
+interface Props { linkedIn: string }
+const { linkedIn } = Astro.props;
+const reflections = Array.from({length: 42}, (_, i) => ({
+  x: [370, 988, 1500, 650, 1170, 240][i % 6] + (i * 71 % 180) - 80,
+  y: 522 + (i * 23 % 135),
+}));
+---
+<section id="before-berkeley" class="crossing" aria-labelledby="roots-title">
+  {connections.map(({id}) => <span id={id} class="stop" aria-hidden="true"></span>)}
+  <div class="bay-sky"><Stars /></div>
+  <div class="cross-copy inner">
+    <p class="kicker"><span class="diamond"></span>Before Berkeley<span>/</span>Connections</p>
+    <h2 id="roots-title">Across <em>the Bay.</em></h2>
+    <p class="landing">Cristina joined I-House as Catering and Events Manager in January 2022. Four stories trace what she brought with her from San Francisco.</p>
+    <div class="choices" aria-label="Explore the connections" hidden>
+      {connections.map(({id,label},i) => <button id={'choose-'+id} aria-controls={'panel-'+id}><span>0{i+1}</span> {label}</button>)}
+    </div>
+    <div class="stories">
+      {connections.map(({id,then,now,label}) =>
+        <section id={'panel-'+id} class="pair" aria-label={label}>
+          <h3>{label}</h3>
+          <div>
+            <p class="kicker">San Francisco</p>
+            <p>{then}</p>
+          </div>
+          <svg class="thread" aria-hidden="true" viewBox="0 0 120 60" fill="none">
+            <path d="M2 30C38-10 83 65 84 30S39-5 39 30 78 70 118 30" stroke="currentColor" pathLength="1"/>
+            <circle cx="2" cy="30" r="2.2" fill="currentColor"/>
+            <circle cx="118" cy="30" r="2.2" fill="currentColor"/>
+          </svg>
+          <div>
+            <p class="kicker">Berkeley</p>
+            <p>{now}</p>
+          </div>
+        </section>
+      )}
+    </div>
+    <a class="profile" href={linkedIn}>Explore Cristina’s career on LinkedIn <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="seascape">
+    <Image src={bay} alt="The Bay Bridge against the San Francisco skyline at sunset." format="webp" widths={[800,1280,1720,2022]} sizes="(max-width: 700px) 153vw, 100vw" quality={88} />
+    <svg class="water" aria-hidden="true" viewBox="0 0 2022 778">
+      <g fill="none" stroke-linecap="round">
+        {reflections.map(({x,y},i) =>
+          <path class="glint" style={'animation-delay:-'+ (i*23%27)/10 +'s'} stroke="#ffdc8d" stroke-width={1+i%3} d={'M'+x+' '+y+'h'+(6+i%21)} />
+        )}
+        <path id="bridge-cables" stroke="#ffdc8d" stroke-width="3" pathLength="1" d="M540 458Q823 435 988 319Q1244 491 1505 332Q1640 422 1854 461"/>
+      </g>
+      <g class="gulls" fill="none" stroke="#ffdf9c" stroke-linecap="round" stroke-width="3">
+        {[0,1,2].map((i) => <g transform={'translate('+(880+i*72)+' '+[160,122,142][i]+') scale('+[.84,1,.63][i]+')'}>
+          <path class="wings" style={'animation-delay:-'+i*.8+'s'} d="M-24-8Q-5-10 0 2Q8-12 26-12"/>
+        </g>)}
+      </g>
+    </svg>
+    <div class="voyage" aria-hidden="true">
+      <svg class="boat" viewBox="0 0 228 100" fill="none">
+        <g class="ferry">
+          <path d="M36 55v-7h103l-8-7H89v-8h41V20m-10 14V6m-5 4h13" stroke="#112738" stroke-width="2"/>
+          <path d="M22 67V49h137l11 18M60 48V34h95l7 14" fill="#ffdda2" stroke="#10293a" stroke-width="2"/>
+          <path d="M61 38h71v7H61zM137 38h15l4 7h-19M25 53h136l5 10H25" fill="#0a293c"/>
+          {Array.from({length:13},(_,i)=><rect x={29+i*10} y="55" width="6" height="6" fill={i%3===0?'#fff3be':'#ffa633'}/>)}
+          {Array.from({length:7},(_,i)=><rect x={66+i*10} y="39" width="6" height="5" fill="#ffc665"/>)}
+          <path d="M6 65h161q14 0 33-7l-20 23H18z" fill="#091e32"/>
+          <path d="M10 70h156l26-5M57 33h102" stroke="#d58539" stroke-width="3"/>
+          <circle cx="120" cy="7" r="3" fill="#fff4ca"/>
+        </g>
+        <path d="M-10 82h203M-40 87h183M12 93h150M146 86h62" stroke="#fddc99" stroke-width="2.5" class="wake"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<script>
+  const crossing = document.querySelector<HTMLElement>('.crossing')!;
+  const tabs = crossing.querySelector<HTMLElement>('.choices')!;
+  const controls = Array.from(tabs.querySelectorAll('button'));
+  const panels = Array.from(crossing.querySelectorAll<HTMLElement>('.pair'));
+  const stops = Array.from(crossing.querySelectorAll('.stop'), stop => '#'+stop.id);
+  tabs.hidden = false;
+  tabs.setAttribute('role','tablist');
+  function pick(index: number, updateLink = false) {
+    controls.forEach((tab, i) => {
+      const selected = i === index;
+      tab.tabIndex = selected ? 0 : -1;
+      tab.setAttribute('aria-selected', String(selected));
+      panels[i].classList.toggle('chosen',selected);
+      panels[i].inert = !selected;
+    });
+    crossing.style.setProperty('--stop', (index * 17)+'%');
+    if (updateLink) history.replaceState(history.state, '', stops[index]);
+  }
+  controls.forEach((tab,i) => {
+    tab.setAttribute('role','tab');
+    panels[i].setAttribute('role','tabpanel');
+    panels[i].setAttribute('aria-labelledby',tab.id);
+    panels[i].tabIndex = 0;
+    tab.addEventListener('click', () => pick(i, true));
+    tab.addEventListener('keydown', e => {
+      const keys: Record<string,number> = {
+        ArrowLeft: (i + controls.length - 1) % controls.length,
+        ArrowRight: (i+1) % controls.length, Home: 0, End: controls.length-1,
+      };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      controls[keys[e.key]].focus();
+      pick(keys[e.key], true);
+    });
+  });
+  crossing.classList.add('ready');
+  function followLink() {
+    const index = stops.indexOf(location.hash);
+    if (index !== -1) pick(index);
+    else if (location.hash === '#before-berkeley') pick(0);
+  }
+  pick(Math.max(0, stops.indexOf(location.hash)));
+  addEventListener('hashchange', followLink);
+  document.querySelectorAll<HTMLAnchorElement>('[data-stop]').forEach((star,i) => {
+    star.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      pick(i);
+      controls[i].focus({preventScroll:true});
+    });
+  });
+</script>
+<style>
+  .crossing { background:#042039; position:relative; overflow:hidden; isolation:isolate; }
+  .stop { position:absolute; top:0; left:0; }
+  .cross-copy { text-align:center; padding-top:clamp(68px,6vw,100px); position:relative; z-index:1; }
+  .bay-sky { position:absolute; inset:0 0 25%; opacity:.6; mask-image:linear-gradient(90deg,#000,transparent 29% 71%,#000); }
+  .kicker { justify-content:center; }
+  h2 { margin: .25em 0 .28em; }
+  .landing { max-width:635px; margin:auto; color:#d2dde4; font-size:clamp(1rem,1.34vw,1.16rem); text-wrap:balance; }
+  .choices:not([hidden]) { display:flex; justify-content:center; gap:clamp(12px,2.5vw,40px); margin:clamp(28px,3vw,46px) auto 0; }
+  button { position:relative; border:none; background:none; font:600 1rem/1.4 'DM Sans',sans-serif; padding:12px 2px 14px; color:var(--paper); border-bottom:1px solid #7c8a8c88; }
+  button span { font-size:.68em; color:var(--gold); vertical-align:top; margin-right:4px; letter-spacing:.08em; }
+  button::after { content:''; position:absolute; inset:auto 0 -1px; height:2px; background:var(--gold); transform:scaleX(0); transition:transform .4s; }
+  button:hover, button[aria-selected="true"] { color:var(--gold); }
+  button[aria-selected="true"]::after { transform:scaleX(1); }
+  .stories { margin:clamp(30px,3.5vw,52px) auto .75rem; max-width:970px; display:grid; }
+  .pair { display:grid; grid-template-columns: 1fr 11% 1fr; align-items:center; gap:0 3%; text-align:left; }
+  h3 { grid-column:1/-1; text-align:center; }
+  .ready h3 { display:none; }
+  .ready .pair { grid-area:1/1; }
+  .ready .pair:not(.chosen) { visibility:hidden; }
+  .pair div { align-self:start; font-size:clamp(1rem,1.32vw,1.15rem); line-height:1.6; text-wrap:pretty; }
+  .pair .kicker { justify-content:start; margin-bottom:1em; }
+  .pair div:first-of-type { text-align:right; }
+  .pair div:first-of-type .kicker { justify-content:end; }
+  .thread { width:100%; color:var(--gold); overflow:visible; }
+  .chosen .thread path { animation: stitch 1.2s ease-out both; stroke-dasharray:1; }
+  .chosen div { animation: arrive .65s both; }
+  .chosen div:last-child { animation-delay:.16s; }
+  @keyframes stitch { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes arrive { from { opacity:0; translate:0 12px; } to { opacity:1; translate:0 0; } }
+  .seascape { width:100%; position:relative; margin-top:-3vw; mask-image:linear-gradient(transparent,black 22%); }
+  .seascape img { display:block; width:100%; height:auto; }
+  .water { position:absolute; inset:0; width:100%; height:100%; }
+  .voyage { position:absolute; top:67%; width:12%; left:calc(16% + var(--stop,0%) * .9); translate:var(--tide, 6%) 0; transition:left 2.2s cubic-bezier(.36,.04,.3,1); }
+  .boat { width:100%; overflow:visible; }
+  .ferry, .wings { transform-box:fill-box; transform-origin:center; }
+  .ferry { animation:bob 3s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform:rotate(-1.4deg) translateY(-2px); } to { transform:rotate(1.1deg) translateY(2px); } }
+  .wake { stroke-dasharray:16 8 19 12 22 7; animation:ripple 2s linear infinite; }
+  @keyframes ripple { to { stroke-dashoffset:84; } }
+  .glint { animation:shimmer 2.8s infinite ease-in-out; }
+  @keyframes shimmer { 0%,100% { opacity:0; translate:-6px; } 52% { opacity:.85; translate:6px; } }
+  #bridge-cables { stroke-dasharray:.003 .018; animation:traffic 16s linear infinite; filter:drop-shadow(0 0 6px orange); }
+  @keyframes traffic { to { stroke-dashoffset:-.21; } }
+  .gulls { animation:fly 28s linear infinite; }
+  @keyframes fly { from { transform: translate(-730px,50px); opacity:0; } 20%,80% {opacity:1;} to { transform:translate(980px,-35px); opacity:0; } }
+  .wings { animation:flap 1.8s ease-in-out alternate infinite; }
+  @keyframes flap { 50% { transform: scaleY(-.5); } }
+  @media(max-width:850px) {
+    button { font-size:.9rem; }
+    .choices:not([hidden]) { gap:14px; }
+  }
+  @media(max-width:700px) {
+    .cross-copy { width:88%; }
+    .choices:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+    button { font-size:clamp(.78rem,3.65vw,.95rem); padding-inline:0; }
+    .pair { grid-template-columns:1fr; align-content:start; gap:20px; padding-left:22px; border-left:1px solid #ffd18060; }
+    .pair div:first-of-type { text-align:left; }
+    .pair div:first-of-type .kicker { justify-content:start; }
+    .pair .kicker { margin-bottom:7px; position:relative; }
+    .pair .kicker::before { content:''; position:absolute; width:8px; height:8px; background:var(--gold); left:-26.5px; transform:rotate(45deg); }
+    .thread { display:none; }
+    .seascape { width:152%; margin-left:-12%; }
+    .stop { scroll-margin-top:-46px; }
+    .voyage { left:calc(15% + var(--stop,0%) * .6); width:15%; translate:calc(var(--tide, 6%) * .45) 0; }
+    .profile { font-size:.88rem; }
+  }
+</style>

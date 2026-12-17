@@ -1,0 +1,45 @@
+---
+const marks=Array.from({length:35},(_,i)=>i);
+---
+<svg class="almanac" viewBox="0 0 365 135" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="paper-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#cd8337" stop-opacity="0"/><stop offset="1" stop-color="#e3aa4b" stop-opacity=".33"/>
+    </linearGradient>
+    <clipPath id="hills"><path d="M18 118Q181-90 347 118Z"/></clipPath>
+  </defs>
+  <path d="M18 118Q181-90 347 118" fill="url(#paper-sky)" opacity=".65"/>
+  <g clip-path="url(#hills)">
+    <g class="sun">
+      <circle r="12" fill="#f5bc50" stroke="none"/>
+      <g class="rays">
+        {marks.map(i=><path transform={'rotate('+360*i/marks.length+')'} d={'M0 16v'+(i%2?5:13)} stroke-width=".8"/>)}
+      </g>
+    </g>
+    <path d="M-10 115L50 88L82 94L124 77L151 84L220 75L255 86L288 78L368 121H0" stroke="#ae8656" fill="#f1dfbd" />
+    <path d="M22 116L80 98L113 101L169 86L187 99L245 95L269 103L313 90L350 120H20" stroke="#aa7940" fill="#eed4a0"/>
+  </g>
+  <g transform="translate(94 34)" fill="#f4ebd9">
+    <path d="M0 83V57H27V41H71V22H75V16H80a10 10 0 1 1 20 0h5v6h3v17h35V27h23v28h17v28Z"/>
+    <path d="M70 61h39V24M76 16h28M76 21h28M80 34V26a3 3 0 1 1 6 0v8zM94 34v-8a3 3 0 0 1 6 0v8z"/>
+    <path d="M22 83V68l35-10h91l15 10v15M37 83V69l37-12 37 12v14M68 83V73a6 6 0 1 1 12 0v10M111 69h52"/>
+    <path d="M34 51h31m51-1h19M121 74h36M7 65h10" stroke-dasharray="3 5" stroke-width="5"/>
+  </g>
+  <path d="M2 118H363M31 124H334M104 130H261"/>
+  <g fill="currentColor">
+    {[49,73,291,311].map((x,i)=><path transform={'translate('+x+' 117) scale('+(i%2?.85:1)+')'} d="M0 0v-9Q-15-12 0-46q14 35 0 37Z"/>)}
+  </g>
+  <g class="dates">
+    {[[69,45],[132,10],[232,10],[295,45]].map(([x,y])=><path transform={'translate('+x+' '+y+')'} d="M0-7Q0 0 6 0Q0 0 0 7Q0 0-6 0Q0 0 0-7" fill="currentColor"/>)}
+  </g>
+</svg>
+<style>
+  .almanac { width:min(88%,340px); display:block; color:var(--bronze); margin:-.4rem 0 1.4rem; }
+  .sun { transform:translate(var(--sun-x,76px),var(--sun-y,77px)); transition:transform 1.1s cubic-bezier(.16,.83,.25,1); }
+  .rays { animation:spin 55s linear infinite; }
+  .dates path { opacity:.35; }
+  .dates path.active { opacity:1; stroke-width:2.5; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media (max-height:620px) and (min-width:701px) { .almanac { display:none; } }
+  @media(max-width:700px) { .almanac { margin:0 auto 2.8rem; width:100%; } }
+</style>

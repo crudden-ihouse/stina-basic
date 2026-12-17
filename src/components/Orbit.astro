@@ -1,13 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/cristina-rudden.png';
+import { connections } from '../connections';
+const stars = [[164,-137],[-172,121],[-157,-116],[112,165]];
 ---
 <div class="medallion">
   <svg class="map" viewBox="-240 -240 480 480" aria-hidden="true" fill="none" stroke="currentColor">
     <defs>
-      <path id="star" stroke="none" fill="currentColor" d="M0-19Q1-1 14 0 1 1 0 19-1 1-14 0-1-1 0-19Z"/>
+      <path id="star-arc" d="M-186-144A235 235 0 0 1 186-144"/>
     </defs>
-    <g stroke-width=".8" opacity=".7">
+    <text stroke="none" fill="currentColor" text-anchor="middle">
+      <textPath href="#star-arc" startOffset="50%">CHOOSE A STAR</textPath>
+    </text>
+    <g stroke-width=".8" opacity=".7" class="hoops">
       <circle r="174"/>
       <circle r="197" stroke-dasharray="1 6" stroke-width="1.8"/>
       <ellipse rx="250" ry="120" transform="rotate(-34)"/>
@@ -19,10 +24,8 @@ import portrait from '../assets/cristina-rudden.png';
       <circle cx="187" r="4" fill="currentColor"/>
       <circle cx="-187" r="3.5" fill="currentColor"/>
     </g>
-    <use href="#star" x="164" y="-137"/>
-    <use href="#star" transform="translate(-172 121) scale(.92)"/>
-    <use href="#star" transform="translate(-157 -116) scale(.55)"/>
-    <use href="#star" transform="translate(85 175) scale(.5)"/>
+    <ellipse class="comet" rx="250" ry="120" transform="rotate(-34)" pathLength="1"/>
+    <ellipse class="comet reverse" rx="233" ry="148" transform="rotate(36)" pathLength="1"/>
     <circle cx="-106" cy="-182" r="2.8" fill="currentColor"/>
     <circle cx="133" cy="130" r="2.5" fill="currentColor"/>
     <circle cx="192" cy="-106" r="2.2" fill="currentColor"/>
@@ -30,6 +33,15 @@ import portrait from '../assets/cristina-rudden.png';
   <div class="photo">
     <Image src={portrait} alt="Cristina Rudden" loading="eager" fetchpriority="high" format="webp" quality={95} />
   </div>
+  {stars.map(([x,y],i)=>
+    <a class:list={['beacon',{right:x>0}]} href={'#'+connections[i].id} data-stop={i} style={`left:${50+x/4.8}%;top:${50+y/4.8}%;--delay:${i * -1.17}s`} aria-label={'Explore the connection: '+connections[i].label}>
+      <svg viewBox="-22 -22 44 44" aria-hidden="true">
+        <path fill="currentColor" d="M0-19Q1-1 14 0 1 1 0 19-1 1-14 0-1-1 0-19Z"/>
+        <circle r="2" fill="white"/>
+      </svg>
+      <span>{connections[i].label} ↓</span>
+    </a>
+  )}
 </div>
 <style>
   .medallion {
@@ -40,7 +52,47 @@ import portrait from '../assets/cristina-rudden.png';
     align-self: center;
   }
   .map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .wheel { animation: revolve 58s linear infinite; }
+  .map text { font: 550 13px 'DM Sans', sans-serif; letter-spacing:.24em; }
+  @media(max-width:900px) { .map text { font-size:17px; letter-spacing:.18em; } }
+  .wheel { animation: revolve 37s linear infinite; }
+  .hoops { animation: unspool 2.1s cubic-bezier(.25,.8,.35,1); }
+  @keyframes unspool { from { transform:scale(.66) rotate(-80deg); opacity:0; } }
+  .comet {
+    stroke-dasharray:.002 .007 .004 .005 .02 .962;
+    stroke-linecap:round;
+    filter:drop-shadow(0 0 5px #ffcd7c);
+    stroke-width:2.3;
+    animation: comet 10s linear infinite;
+  }
+  .reverse { animation: comet 14s -5s linear reverse infinite; stroke-width:1.6; }
+  @keyframes comet { to { stroke-dashoffset:-1; } }
+  .beacon {
+    position:absolute;
+    display:grid;
+    place-items:center;
+    width:clamp(44px,4vw,58px);
+    aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    text-decoration:none;
+  }
+  .beacon svg { width:80%; filter:drop-shadow(0 0 7px #ffbf5188); animation:twinkle 4.7s var(--delay) ease-in-out infinite; }
+  .beacon::before {
+    content:''; position:absolute; inset:4%; border:1px solid #ffdb90; border-radius:50%;
+    opacity:0; animation: pulse 4.7s var(--delay) ease-out infinite;
+  }
+  @keyframes pulse { 0%,65% {opacity:0;scale:.5;} 73% {opacity:.78;} 100% {opacity:0;scale:1.35;} }
+  @keyframes twinkle { 0%,60%,100% {scale:.74;} 75% {scale:1.1;rotate:18deg;} }
+  .beacon span {
+    position:absolute; left:85%; pointer-events:none; padding:.45em 1em; white-space:nowrap;
+    color:var(--navy); background:var(--gold); font-size:.85rem; font-weight:650;
+    border-radius:2rem; opacity:0; translate:0 5px; transition:opacity .24s, translate .24s;
+  }
+  .beacon.right span { left:auto; right:85%; }
+  .beacon:is(:hover,:focus-visible) { z-index:1; color:#fffde6; }
+  .beacon:is(:hover,:focus-visible) span { opacity:1; translate:0 0; }
+  .beacon:is(:hover,:focus-visible)::before { animation:none; opacity:1; }
+  .beacon:is(:hover,:focus-visible) svg { animation:none; }
   @keyframes revolve { to { transform: rotate(360deg); } }
   .photo {
     position: absolute;

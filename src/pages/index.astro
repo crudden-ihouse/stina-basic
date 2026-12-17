@@ -4,8 +4,14 @@ import house from '../assets/berkeley-at-dusk.png';
 import place from '../assets/gala.png';
 import Orbit from '../components/Orbit.astro';
 import Stars from '../components/Stars.astro';
+import Crossing from '../components/Crossing.astro';
+import Lights from '../components/Lights.astro';
+import Night from '../components/Night.astro';
+import Almanac from '../components/Almanac.astro';
 import '../styles.css';
 
+const contracts = 186;
+const guestVisits = 27046;
 const tower = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/tower.svg`;
 const bio = 'https://ihouse.berkeley.edu/node/335';
 const linkedIn = 'https://www.linkedin.com/in/cristinarudden2021/';
@@ -13,11 +19,11 @@ const visits = 'https://www.linkedin.com/posts/ashleypspinelli_earlier-this-week
 const moments = [
   {
     id: 'summer', date: 'June & July', title: 'A summer under the dome',
-    text: 'For 60 days, summer camp had a home at I-House. Cristina lined up rooms, deliveries and arrivals across two busy months. By November, the organizers had signed up to come back in 2027.',
+    text: 'The same room can host a different group every night. This time, Cristina coordinated rooms, deliveries and arrivals for a camp that stayed for 60 days. On November 2, the organizers signed up to return in 2027.',
   },
   {
     id: 'norway', date: 'September 25', title: 'Cookies in the Great Hall',
-    text: 'When a Norwegian parliamentary delegation moved from lunch to a reception, Cristina had the kitchen send the cookies ahead. Dessert was waiting in the Great Hall, right where the conversation would continue.',
+    text: 'A Norwegian parliamentary delegation had lunch in one room and a reception in another. Cristina asked the kitchen to save the lunch cookies for the Great Hall. Dessert moved with the conversation.',
   },
   {
     id: 'un-day', date: 'October 18', title: 'A room for the world',
@@ -25,7 +31,7 @@ const moments = [
   },
   {
     id: 'team', date: 'Autumn & winter', title: 'The work between events',
-    text: 'Across the House, Cristina helped residents find the right place to request repairs. She welcomed four students to the technology team and coached managers through the steps of hiring and supporting student employees.',
+    text: 'As students joined the technology team, Cristina helped staff find their way to the new help desk. She also brought managers together to practice hiring students and invited them back to work through the questions that came up on the job.',
   },
 ];
 ---
@@ -41,10 +47,21 @@ const moments = [
   </head>
   <body>
     <a class="skip" href="#story">Skip to the story</a>
+    <div class="reader" aria-hidden="true"></div>
+    <button class="motion floating" hidden aria-label="Pause motion" title="Pause motion">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+        <path class="pause" d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2.3"/>
+        <path class="play" d="M7 4l13 8-13 8z" fill="currentColor"/>
+      </svg>
+    </button>
     <main>
       <section class="cover" id="top" aria-labelledby="name">
-        <Image class="panorama" src={house} alt="An illustration of International House Berkeley glowing in the hills at dusk." format="webp" quality={90} widths={[900,1360,1859]} sizes="(max-width: 700px) 155vw, 100vw" loading="eager" fetchpriority="high" />
+        <div class="panorama">
+          <Image src={house} alt="An illustration of International House Berkeley glowing in the hills at dusk." format="webp" quality={90} widths={[900,1360,1859]} sizes="(max-width: 700px) 155vw, 100vw" loading="eager" fetchpriority="high" />
+          <Night />
+        </div>
         <div class="skyline"><Stars /></div>
+        <canvas class="stardust" aria-hidden="true"></canvas>
         <header>
           <a class="mark" href="#top" aria-label="International House Berkeley, top of page">
             <img src={tower} alt="" width="42" height="55" />
@@ -52,6 +69,7 @@ const moments = [
           </a>
           <nav aria-label="Chapters">
             <a href="#story">Her story</a>
+            <a href="#before-berkeley">Connections</a>
             <a href="#year">Milestones</a>
             <a href="#impact">Impact</a>
           </nav>
@@ -65,7 +83,9 @@ const moments = [
         <div class="hero">
           <div class="heading">
             <p class="kicker"><span class="diamond"></span> A year at I-House <span>/</span> 2026</p>
-            <h1 id="name">Cristina <em>Rudden</em></h1>
+            <h1 id="name">Cristina <em>Rudden<svg class="flourish" aria-hidden="true" viewBox="0 0 420 70" fill="none">
+              <path pathLength="1" d="M3 59C55 31 242 20 309 45C334 55 293 68 277 49C250 14 359 48 417 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg></em></h1>
             <p class="position">Director of Event Services &amp; Technology</p>
             <div class="actions">
               <a class="explore" href="#story">
@@ -85,7 +105,7 @@ const moments = [
         <div class="scene inner">
           <div class="print reveal">
             <Image src={place} alt="An illustrated Gala place setting with a gold-rimmed plate, California poppies and a glowing candle." format="webp" widths={[440,700,960]} sizes="(max-width: 700px) 77vw, 37vw" quality={86} />
-            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span><i class="flame" aria-hidden="true"></i>
           </div>
           <div class="copy reveal">
             <p class="kicker">March 7, 2026 <span>/</span> The I-House Gala</p>
@@ -95,22 +115,15 @@ const moments = [
             <p>On the night of the Gala, guests found their seats. The crew had dinner, too.</p>
           </div>
         </div>
-        <section class="roots inner reveal" id="before-berkeley" aria-labelledby="roots-title">
-          <span class="diamond" aria-hidden="true"></span>
-          <h2 id="roots-title">Before <em>Berkeley</em></h2>
-          <p>After earning a psychology degree at Oberlin College, Cristina worked in San Francisco as an office manager. When a computer stopped working, she was the person her colleagues called.</p>
-          <p>At ArtsFest’s Spectra Ball, she ran the front of house for 2,000 guests. Across two floors, 50 visual artists shared the spotlight with 30 performance groups.</p>
-          <p>Events and technology came together at the Jewish Community Center of San Francisco. Cristina built the rental pages of its website and coordinated at least 150 rental events a year for groups of four to 450. Over 14 years, she rose from private events coordinator to director of internal coordination.</p>
-          <p>In January 2022, she crossed the Bay to join I-House as Catering and Events Manager. Even on her days off, she’s the one bringing friends together.</p>
-          <a class="profile" href={linkedIn}>Explore Cristina’s career on LinkedIn <span aria-hidden="true">↗</span></a>
-        </section>
       </section>
+      <Crossing linkedIn={linkedIn} />
 
       <section id="year" aria-labelledby="year-title">
         <div class="inner year-layout">
           <div class="guide">
             <p class="kicker"><span class="diamond"></span> Milestones</p>
             <h2 id="year-title">Through <br/><em>the year.</em></h2>
+            <Almanac />
             <nav aria-label="Moments in 2026">
               {moments.map(({ id, date }) => <a href={`#${id}`}>{date}</a>)}
             </nav>
@@ -135,13 +148,15 @@ const moments = [
           <p class="kicker">Event Services <span>/</span> 2025–26</p>
           <h2 id="impact-title">A house <em>full of life.</em></h2>
           <dl class="numbers">
-            <div><dt>Event contracts</dt><dd data-count="186">186</dd></div>
-            <div><dt>Guest visits</dt><dd data-count="27046">27,046</dd></div>
+            <div><dt>Event contracts</dt><dd data-count={contracts}>{contracts}</dd></div>
+            <div><dt>Guest visits</dt><dd data-count={guestVisits}>{guestVisits.toLocaleString('en-US')}</dd></div>
           </dl>
           <p class="note">Team totals for the 2025–26 reporting year. Each visit counts, including return visits.</p>
+          <Lights total={contracts} />
           <div class="closing reveal">
             <span class="diamond" aria-hidden="true"></span>
-            <p>Among all those numbers, one detail stays with us. Cristina remembered to ask the people serving dinner what they wanted to eat.</p>
+            <p>Cristina has welcomed 2,000 people to a party and planned gatherings for four. What stays with us is the question she asked each person working the Gala.</p>
+            <p>What would you like for dinner?</p>
             <p><em>Thank you, Cristina.</em></p>
           </div>
         </div>
@@ -153,7 +168,7 @@ const moments = [
           <p>A personal tribute to Cristina Rudden at International House Berkeley.</p>
           <details>
             <summary>Story &amp; image credits</summary>
-            <p>Based on Cristina’s 2026 year in review and team reporting for 2025–26. Her education and earlier roles come from her LinkedIn profile. The portrait and current title come from <a href={bio}>International House Berkeley</a>. The two illustrations were created with AI, with the exterior based on <a href="https://ihouse.berkeley.edu/">Slava Blazer Photography’s view of I-House</a>.</p>
+            <p>Based on Cristina’s 2026 year in review and team reporting for 2025–26. Her education and earlier roles come from her LinkedIn profile. The portrait and current title come from <a href={bio}>International House Berkeley</a>. The three illustrations were created with AI, with the exterior based on <a href="https://ihouse.berkeley.edu/">Slava Blazer Photography’s view of I-House</a>.</p>
             <p>Event references include the <a href="https://ihouse.berkeley.edu/sites/default/files/gala_sponsorship_packet_2026.pdf">2026 Gala program information</a>, <a href={visits}>Ashley P. Spinelli’s LinkedIn post</a> and the <a href="https://www.unausaeastbay.org/global-citizen-awards">UN Association’s East Bay chapter</a>.</p>
           </details>
         </div>
